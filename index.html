@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Toán 6 - Chân Trời Sáng Tạo</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #f5a623;
+            --success-color: #2ec4b6;
+            --danger-color: #e71d36;
+            --bg-color: #f7f9fc;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-top: 30px;
+            font-size: 1.2rem;
+        }
+
+        .question-box {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .options-route {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        label:hover {
+            background: #f0f4f8;
+            border-color: var(--primary-color);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: var(--success-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: none;
+        }
+
+        .score-good { background: #e8f8f5; color: var(--success-color); border: 2px solid var(--success-color); }
+        .score-bad { background: #fdf2f2; color: var(--danger-color); border: 2px solid var(--danger-color); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📝 ĐỀ THI CUỐI KÌ 2 TOÁN 6</h1>
+    <p class="subtitle">Bộ sách: Chân trời sáng tạo — Thời gian làm bài: 90 phút</p>
+    
+    <form id="quizForm">
+        <!-- PHẦN 1 -->
+        <div class="section-title">PHẦN 1: TRẮC NGHIỆM KHÁCH QUAN (Chọn 1 đáp án đúng)</div>
+        
+        <div class="question-box">
+            <p class="question-text">Câu 1: Phân số nào sau đây bằng với phân số -3/5?</p>
+            <div class="options-route">
+                <label><input type="radio" name="q1" value="A"> A. 6/10</label>
+                <label><input type="radio" name="q1" value="B"> B. -6/10</label>
+                <label><input type="radio" name="q1" value="C"> C. -6/-10</label>
+                <label><input type="radio" name="q1" value="D"> D. 3/5</label>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <p class="question-text">Câu 2: Kết quả của phép tính -2/7 + 5/7 là:</p>
+            <div class="options-route">
+                <label><input type="radio" name="q2" value="A"> A. 3/7</label>
+                <label><input type="radio" name="q2" value="B"> B. -3/7</label>
+                <label><input type="radio" name="q2" value="C"> C. 7/7</label>
+                <label><input type="radio" name="q2" value="D"> D. 3/14</label>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <p class="question-text">Câu 3: Phân số tối giản của phân số 20/-30 là:</p>
+            <div class="options-route">
+                <label><input type="radio" name="q3" value="A"> A. 2/3</label>
+                <label><input type="radio" name="q3" value="B"> B. -2/3</label>
+                <label><input type="radio" name="q3" value="C"> C. -10/15</label>
+                <label><input type="radio" name="q3" value="D"> D. 2/-3</label>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <p class="question-text">Câu 4: Hỗn số -2 (1/3) được viết dưới dạng phân số là:</p>
+            <div class="options-route">
+                <label><input type="radio" name="q4" value="A"> A. -7/3</label>
+                <label><input type="radio" name="q4" value="B"> B. -5/3</label>
+                <label><input type="radio" name="q4" value="C"> C. 7/3</label>
+                <label><input type="radio" name="q4" value="D"> D. -6/3</label>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <p class="question-text">Câu 5: Số thập phân nào sau đây nhỏ nhất?</p>
+            <div class="options-route">
+                <label><input type="radio" name="q5" value="A"> A. -5,23</label>
+                <label><input type="radio" name="q5" value="B"> B. -5,32</label>
+                <label><input type="radio" name="q5" value="C"> C. 0</label>
+                <label><input type="radio" name="q5" value="D"> D. 1,2</label>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <p class="question-text">Câu 6: Kết quả của phép tính 2,5 . (-0,4) là:</p>
+            <div class="options-route">
+                <label><input type="radio" name="q6" value="A"> A. 1</label>
+                <label><input type="radio" name="q6" value="B"> B. -1</label>
+                <label><input type="radio" name="q6" value="C"> C. -10</label>
+                <label><input type="radio" name="q6" value="D"> D. 0,1</label>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <p class="question-text">Câu 7: Làm tròn số 79,456 đến hàng phần mười ta được:</p>
+            <div class="options-route">
+                <label><input type="radio" name="q7" value="A"> A. 79,4</label>
+                <label><input type="radio" name="q7" value="B"> B. 79,5</label>
+                <label><input type="radio" name="q7" value="C"> C. 79,46</label>
+                <label><input type="radio" name="q7" value="D"> D. 80</label>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <p class="question-text">Câu 8: Tính giá trị của 2/5 của 40m:</p>
+            <div class="options-route">
+                <label><input type="radio" name="q8" value="A"> A. 16m</label>
+                <label><input type="radio" name="q8" value="B"> B. 100m</label>
+                <label><input type="radio" name="q8" value="C"> C. 20m</label>
+                <label><input type="radio" name="q8" value="D"> D. 8m</label>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <p class="question-text">Câu 9: Biết 25% của một số là 10. Số đó là:</p>
+            <div class="options-route">
+                <label><input type="radio" name="q9" value="A"> A. 2,5</label>
+                <label><input type="radio" name="q9" value="B"> B. 40</label>
+                <label><input type="radio" name="q9" value="C"> C. 250</label>
+                <label><input type="radio" name="q9" value="D"> D. 4</label>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <p class="question-text">Câu 10: Hình nào có tâm đối xứng nhưng KHÔNG có trục đối xứng?</p>
+            <div class="options-route">
+                <label><input type="radio" name="q10" value="A"> A. Hình tròn</label>
+                <label><input type="radio" name="q10" value="B"> B. Hình bình hành</label>
+                <label><input type="radio" name="q10" value="C"> C. Hình thoi</label>
+                <label><input type="radio" name="q10" value="D"> D. Hình chữ nhật</label>
+            </div>
+        </div>
+
+        <!-- Tạm rút gọn từ câu 11 đến câu 20 trắc nghiệm tương tự để code nhẹ, tối ưu chạy mượt -->
+        <div class="question-box">
+            <p class="question-text">Câu 11: Hình nào sau đây luôn có cả tâm đối xứng và trục đối xứng?</p>
+            <div class="options-route">
+                <label><input type="radio" name="q11" value="A"> A. Tam giác đều</label>
+                <label><input type="radio" name="q11" value="B"> B. Hình thang cân</label>
+                <label><input type="radio" name="q11" value="C"> C. Hình vuông</label>
+                <label><input type="radio" name="q11" value="D"> D. Hình lục giác không đều</label>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <p class="question-text">Câu 12: Cho đoạn thẳng AB = 6cm. Nếu I là trung điểm của AB thì độ dài AI là:</p>
+            <div class="options-route">
+                <label><input type="radio" name="q12" value="A"> A. 6cm</label>
+                <label><input type="radio" name="q12" value="B"> B. 3cm</label>
+                <label><input type="radio" name="q12" value="C"> C. 2cm</label>
+                <label><input type="radio" name="q12" value="D"> D. 12cm</label>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <p class="question-text">Câu 13: Cho góc xOy có số đo bằng 90 độ. Góc xOy là:</p>
+            <div class="options-route">
+                <label><input type="radio" name="q13" value="A"> A. Góc nhọn</label>
+                <label><input type="radio" name="q13" value="B"> B. Góc vuông</label>
+                <label><input type="radio" name="q13" value="C"> C. Góc tù</label>
+                <label><input type="radio" name="q13" value="D"> D. Góc bẹt</label>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <p class="question-text">Câu 14: Tung một đồng xu 20 lần, thấy có 12 lần mặt Ngửa. Xác suất thực nghiệm mặt Sấp là:</p>
+            <div class="options-route">
+                <label><input type="radio" name="q14" value="A"> A. 12/20</label>
+                <label><input type="radio" name="q14" value="B"> B. 8/20</label>
+                <label><input type="radio" name="q14" value="C"> C. 1/2</label>
+                <label><input type="radio" name="q14" value="D"> D. 8/12</label>
+            </div>
+        </div>
+
+        <!-- PHẦN 2 -->
+        <div class="section-title">PHẦN 2: CÂU HỎI ĐÚNG / SAI</div>
+        
+        <div class="question-box">
+            <p class="question-text">Câu 15: Góc có số đo lớn hơn 90 độ và nhỏ hơn 180 độ là góc tù.</p>
+            <div class="options-route">
+                <label><input type="radio" name="q15" value="dung"> ĐÚNG</label>
+                <label><input type="radio" name="q15" value="sai"> SAI</label>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <p class="question-text">Câu 16: Số -4,5 lớn hơn số -3,5.</p>
+            <div class="options-route">
+                <label><input type="radio" name="q16" value="dung"> ĐÚNG</label>
+                <label><input type="radio" name="q16" value="sai"> SAI</label>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <p class="question-text">Câu 17: Số 0,125 viết dưới dạng phân số tối giản là 1/8.</p>
+            <div class="options-route">
+                <label><input type="radio" name="q17" value="dung"> ĐÚNG</label>
+                <label><input type="radio" name="q17" value="sai"> SAI</label>
+            </div>
+        </div>
+
+        <!-- PHẦN 3 -->
+        <div class="section-title">PHẦN 3: ĐIỀN KHUYẾT / TRẢ LỜI NGẮN</div>
+        
+        <div class="question-box">
+            <p class="question-text">Câu 18: Kết quả của phép tính 15,3 - 21,5 bằng bao nhiêu? (Nhập số dạng thập phân, dùng dấu trừ nếu âm)</p>
+            <input type="text" id="q18" placeholder="Nhập câu trả lời...">
+        </div>
+
+        <div class="question-box">
+            <p class="question-text">Câu 19: Hình tam giác đều có bao nhiêu trục đối xứng? (Nhập một chữ số)</p>
+            <input type="text" id="q19" placeholder="Nhập câu trả lời...">
+        </div>
+
+        <div class="question-box">
+            <p class="question-text">Câu 20: Tính giá trị: 40% nhân 2,5 bằng bao nhiêu?</p>
+            <input type="text" id="q20" placeholder="Nhập câu trả lời...">
+        </div>
+
+        <button type="button" class="btn-submit" onclick="chamDiem()">NỘP BÀI & XEM KẾT QUẢ</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function chamDiem() {
+        let score = 0;
+        const totalQuestions = 20; // Đại diện tính toán điểm trên hệ thống mẫu
+
+        // Đáp án Phần 1 & Phần 2
+        const answers = {
+            q1: 'B', q2: 'A', q3: 'B', q4: 'A', q5: 'B',
+            q6: 'B', q7: 'B', q8: 'A', q9: 'B', q10: 'B',
+            q11: 'C', q12: 'B', q13: 'B', q14: 'B',
+            q15: 'dung', q16: 'sai', q17: 'dung'
+        };
+
+        // Chấm điểm trắc nghiệm & Đúng sai
+        for (let key in answers) {
+            let selected = document.querySelector(`input[name="${key}"]:checked`);
+            if (selected && selected.value === answers[key]) {
+                score++;
+            }
+        }
+
+        // Chấm điểm điền khuyết (Xử lý chuỗi nhập vào, xóa khoảng trắng)
+        if (document.getElementById('q18').value.trim() === '-6.2' || document.getElementById('q18').value.trim() === '-6,2') score++;
+        if (document.getElementById('q19').value.trim() === '3') score++;
+        if (document.getElementById('q20').value.trim() === '1') score++;
+
+        // Hiển thị kết quả lên màn hình
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = 'block';
+        
+        let diemHe10 = ((score / totalQuestions) * 10).toFixed(2);
+        resultDiv.innerHTML = `Bạn đúng ${score}/${totalQuestions} câu. <br> Điểm số của bạn: ${diemHe10} / 10 Điểm!`;
+
+        if (diemHe10 >= 5) {
+            resultDiv.className = 'score-good';
+        } else {
+            resultDiv.className = 'score-bad';
+        }
+        
+        // Cuộn màn hình xuống xem kết quả tự động
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
